@@ -46,6 +46,20 @@ xcode-select --install
 
 ### 快速安装
 
+如果你只想使用工具，建议从 GitHub Releases 下载最新的 zip：
+
+```text
+https://github.com/Cercis1/mac-display-layout-toggle/releases/latest
+```
+
+下载后解压，进入文件夹运行：
+
+```bash
+./install.sh
+```
+
+如果你想从源码构建：
+
 ```bash
 git clone git@github.com:Cercis1/mac-display-layout-toggle.git
 cd mac-display-layout-toggle
@@ -222,6 +236,20 @@ to toggle between the two layouts.
 - Automatically detects the built-in display and an external monitor.
 
 ### Quick Install
+
+If you only want to use the tool, download the latest zip from GitHub Releases:
+
+```text
+https://github.com/Cercis1/mac-display-layout-toggle/releases/latest
+```
+
+Unzip it, enter the folder, then run:
+
+```bash
+./install.sh
+```
+
+To build from source:
 
 ```bash
 git clone git@github.com:Cercis1/mac-display-layout-toggle.git
