@@ -40,5 +40,5 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 launchctl enable "gui/$(id -u)/com.kenny.display-layout-toggle"
 
 echo "Installed and started."
-echo "Hotkey: Ctrl+Option+Command+D"
+echo "Hotkey: Ctrl+Option+Command+L"
 echo "Log: $ROOT/logs/display-layout-toggle.log"

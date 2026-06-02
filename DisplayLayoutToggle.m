@@ -7,18 +7,31 @@
 #import <stdlib.h>
 #import <string.h>
 #import <limits.h>
+#import <mach-o/dyld.h>
 #import <pwd.h>
 #import <time.h>
 
-static const UInt32 hotKeyCode = kVK_ANSI_D;
+static const UInt32 hotKeyCode = kVK_ANSI_L;
 static const UInt32 hotKeyModifiers = cmdKey | optionKey | controlKey;
 static char logPath[PATH_MAX] = {0};
 
 static void init_log_path(void) {
-    NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
-    NSString *rootPath = [bundlePath hasSuffix:@".app"]
-        ? [bundlePath stringByDeletingLastPathComponent]
-        : [[NSFileManager defaultManager] currentDirectoryPath];
+    uint32_t size = PATH_MAX;
+    char executablePath[PATH_MAX] = {0};
+    NSString *rootPath = [[NSFileManager defaultManager] currentDirectoryPath];
+
+    if (_NSGetExecutablePath(executablePath, &size) == 0) {
+        NSString *path = [[NSString stringWithUTF8String:executablePath] stringByStandardizingPath];
+        NSRange appRange = [path rangeOfString:@".app/Contents/MacOS/" options:NSBackwardsSearch];
+
+        if (appRange.location != NSNotFound) {
+            NSString *appPath = [path substringToIndex:appRange.location + 4];
+            rootPath = [appPath stringByDeletingLastPathComponent];
+        } else {
+            rootPath = [path stringByDeletingLastPathComponent];
+        }
+    }
+
     NSString *logsPath = [rootPath stringByAppendingPathComponent:@"logs"];
 
     [[NSFileManager defaultManager] createDirectoryAtPath:logsPath
@@ -223,7 +236,7 @@ int main(int argc, char **argv) {
 
         if (registerError != noErr) {
             char message[160];
-            snprintf(message, sizeof(message), "Failed to register hotkey Ctrl+Option+Command+D: %d", registerError);
+            snprintf(message, sizeof(message), "Failed to register hotkey Ctrl+Option+Command+L: %d", registerError);
             log_message(message);
             return 1;
         }
@@ -260,7 +273,7 @@ int main(int argc, char **argv) {
             log_message("Failed to create keyboard event tap. Grant Accessibility/Input Monitoring permission if the hotkey does not work.");
         }
 
-        log_message("DisplayLayoutToggle started as Cocoa accessory app. Hotkey: Ctrl+Option+Command+D");
+        log_message("DisplayLayoutToggle started as Cocoa accessory app. Hotkey: Ctrl+Option+Command+L");
         [NSApp run];
     }
 

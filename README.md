@@ -20,7 +20,7 @@ macOS 屏幕排列, MacBook 外接显示器, 显示器快捷键, 切换屏幕位
 默认快捷键：
 
 ```text
-Control + Option + Command + D
+Control + Option + Command + L
 ```
 
 ### 特性
@@ -112,7 +112,7 @@ Display Layout Toggle
 按：
 
 ```text
-Control + Option + Command + D
+Control + Option + Command + L
 ```
 
 每按一次，MacBook 内建屏会在这两个位置之间切换：
@@ -222,7 +222,7 @@ This is a tiny macOS utility for people who often move their laptop between two 
 Press:
 
 ```text
-Control + Option + Command + D
+Control + Option + Command + L
 ```
 
 to toggle between the two layouts.
@@ -276,7 +276,7 @@ If macOS asks the app to quit and reopen, choose `Quit & Reopen`, then run:
 Press:
 
 ```text
-Control + Option + Command + D
+Control + Option + Command + L
 ```
 
 Each press toggles the built-in MacBook display:
